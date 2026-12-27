@@ -49,15 +49,10 @@ It is written in Rust on top of a slimmed-down copy of Google's
 
 ## Quick start
 
-You need firmware **1.5.1** (API 88), plus [mise](https://mise.jdx.dev) and `python3` to build.
+You need the official firmware **1.5.1** (API 88).
 
-1. Build the app:
-
-   ```bash
-   mise exec -- cargo build --release
-   ```
-
-2. Copy `target/thumbv7em-none-eabihf/release/iruka.fap` to `apps/USB/` on the SD card.
+1. Download `iruka.fap` from the [latest release](https://github.com/ymadd/iruka/releases/latest).
+2. Copy it to `apps/USB/` on the SD card, for example with qFlipper.
 3. Open **Iruka Passkey** on the Flipper and connect it over USB.
 4. Add it as a security key on a site that supports FIDO2, and press OK when the site's name appears.
 
@@ -138,12 +133,19 @@ It does **not** protect you from someone who has your unlocked Flipper.
 ## For developers
 
 <details>
-<summary>uFBT, tests, layout and footprint</summary>
+<summary>Build, tests, layout and footprint</summary>
 
-### Build with uFBT
+### Build
 
-[uFBT](https://pypi.org/project/ufbt/), the official build tool, works too. It calls `cargo`, so it needs
-[rustup](https://rustup.rs), and writes `dist/iruka.fap`:
+With [mise](https://mise.jdx.dev) and `python3`. This writes `target/thumbv7em-none-eabihf/release/iruka.fap`,
+which the tests use:
+
+```bash
+mise exec -- cargo build --release
+```
+
+With [uFBT](https://pypi.org/project/ufbt/), the official build tool. It calls `cargo`, so it needs
+[rustup](https://rustup.rs). This writes `dist/iruka.fap`, the file in the releases:
 
 ```bash
 ufbt
