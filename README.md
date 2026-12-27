@@ -184,7 +184,7 @@ uv run tools/carry.py <old.fap> <new.fap>
 
 | | Bytes |
 |---|---|
-| Code and data in RAM | 57,880 (145,421 before optimization, with fewer features) |
+| Code and data in RAM | 57,880 |
 | Stack, peak / reserved | 4,360 / 6,144 |
 | Heap, peak in tests | 12,784 |
 

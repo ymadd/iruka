@@ -63,7 +63,6 @@ fn tick() -> u32 {
 /// The firmware's send function waits forever for the PC, so it is called only once the endpoint is free.
 /// shortcut: if the PC resets USB during a send, the firmware may keep waiting even though the endpoint looks free
 /// (if replugging does not help, reboot the Flipper).
-/// If this happens on real devices, replace the USB interface with our own, including sending.
 pub fn send(mut packet: [u8; 64]) -> bool {
     let start = tick();
     while unsafe { ENDPOINT.read_volatile() } & 0x30 != 0x20 {

@@ -2194,7 +2194,7 @@ def test_split_keys():
     flipper = Flipper(files)
     ctap = connect(flipper)
     passkeys(ctap, ("a.example", "ann"))
-    register(ctap)  # a site key that is not stored on the device stays out of the list, as before
+    register(ctap)  # a site key that is not stored on the device stays out of the list
     first, second = ssh_register(ctap), ssh_register(ctap)
     assert flipper.is_ready() and flipper.redraw()[1] == "Keys 3"
     assert flipper.tap(KEY_LEFT) == ["ssh:", "openssh", "ssh:", "openssh", "a.example", "ann"]
