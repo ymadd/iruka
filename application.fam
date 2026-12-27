@@ -1,0 +1,21 @@
+App(
+    appid="iruka",
+    name="Iruka Passkey",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="_start",
+    stack_size=6 * 1024,
+    fap_category="USB",
+    fap_version="0.1",
+    fap_author="ymadd",
+    fap_weburl="https://github.com/ymadd/iruka",
+    fap_description="FIDO2 security key over USB and NFC",
+    fap_icon="docs/icon.png",
+    sources=["target/thumbv7em-none-eabihf/release/iruka.fap"],
+    fap_extbuild=[
+        ExtFile(
+            path="${FAP_WORK_DIR}/target/thumbv7em-none-eabihf/release/iruka.fap",
+            # The catalog drops hidden folders (.cargo) and execute permissions when it rebuilds the app
+            command="cd ${FAP_SRC_DIR.abspath} && chmod +x tools/link.py && cargo --config tools/cargo.toml build --release --features ufbt --target-dir ${FAP_WORK_DIR.abspath}/target",
+        ),
+    ],
+)

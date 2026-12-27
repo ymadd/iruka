@@ -138,7 +138,16 @@ It does **not** protect you from someone who has your unlocked Flipper.
 ## For developers
 
 <details>
-<summary>Tests, layout and footprint</summary>
+<summary>uFBT, tests, layout and footprint</summary>
+
+### Build with uFBT
+
+[uFBT](https://pypi.org/project/ufbt/), the official build tool, works too. It calls `cargo`, so it needs
+[rustup](https://rustup.rs), and writes `dist/iruka.fap`:
+
+```bash
+ufbt
+```
 
 ### Tests
 
@@ -166,6 +175,8 @@ uv run tools/carry.py <old.fap> <new.fap>
 |---|---|
 | `src/` | The app: screens, storage, USB, NFC and cryptography |
 | `vendor/` | The modified OpenSK, with a [list of changes](vendor/README.md) |
+| `application.fam` | Settings for uFBT. The name, version, stack size and icon are also in `src/rt.rs` |
+| `docs/catalog/`, `docs/*.md`, `docs/icon.png` | Files for the Flipper Apps Catalog |
 | `tools/link.py` | Turns the linked program into a small `.fap` |
 | `tests/` | Emulator and cryptography tests |
 

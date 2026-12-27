@@ -19,6 +19,10 @@ test = false
 name = "kat"
 path = "tests/kat.rs"
 
+[features]
+# uFBT adds the manifest and icon itself (application.fam)
+ufbt = []
+
 [dependencies]
 flipperzero-sys = "0.17.0"
 opensk = { path = "vendor/opensk", default-features = false }

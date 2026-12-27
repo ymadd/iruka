@@ -52,7 +52,9 @@ def main():
 
     text = bytearray(content(".text"))
     text += bytes(-len(text) % 4)
-    strings, symbols, relocations = bytearray(b"\0"), [bytes(16), struct.pack("<IIIBBH", 0, 0, 0, 3, 0, 1)], []
+    strings, relocations = bytearray(b"\0_start\0"), []
+    # Nothing, the section itself, and the entry point (needed by uFBT, which links the result once more)
+    symbols = [bytes(16), struct.pack("<IIIBBH", 0, 0, 0, 3, 0, 1), struct.pack("<IIIBBH", 1, entry, 0, 0x12, 0, 1)]
     outside, thunks = {}, {}
 
     def symbol(name):
@@ -82,12 +84,14 @@ def main():
 
     body = {
         ".text": (bytes(text), 7, 0, 0, 8, 0),
-        ".rel.text": (b"".join(struct.pack("<II", at, s << 8 | R_ABS32) for at, s in relocations), 0x40, 4, 1, 4, 8),
-        ".fapmeta": (content(".fapmeta"), 0, 0, 0, 1, 0),
-        ".symtab": (b"".join(symbols), 0, 5, 2, 4, 16),
+        ".rel.text": (b"".join(struct.pack("<II", at, s << 8 | R_ABS32) for at, s in relocations), 0x40, 3, 1, 4, 8),
+        ".symtab": (b"".join(symbols), 0, 4, 2, 4, 16),
         ".strtab": (bytes(strings), 0, 0, 0, 1, 0),
+        ".fapmeta": (content(".fapmeta"), 0, 0, 0, 1, 0),
         ".shstrtab": (b"\0" + b"".join(n.encode() + b"\0" for n in SHT), 0, 0, 0, 1, 0),
     }
+    if ".fapmeta" not in sections:  # Built with --features ufbt
+        del body[".fapmeta"]
     out, table = bytearray(52), [bytes(40)]
     for name, (data, flags, link, info, align, size) in body.items():
         out += bytes(-len(out) % align)

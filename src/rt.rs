@@ -6,6 +6,7 @@ use core::arch::global_asm;
 use flipperzero_sys as sys;
 
 /// The manifest read by the loader (same layout as application_manifest.h in the firmware).
+#[cfg(not(feature = "ufbt"))]
 #[repr(C, packed)]
 struct Manifest {
     magic: u32,
@@ -21,6 +22,7 @@ struct Manifest {
 
 /// The dolphin and key icon in the app menu. 10x10, 2 bytes per row, leftmost dot in the lowest bit.
 /// The leading 0 means "not compressed".
+#[cfg(not(feature = "ufbt"))]
 #[rustfmt::skip]
 const ICON: [u8; 32] = {
     let mut icon = [0; 32];
@@ -44,6 +46,7 @@ const ICON: [u8; 32] = {
     icon
 };
 
+#[cfg(not(feature = "ufbt"))]
 #[unsafe(no_mangle)]
 #[unsafe(link_section = ".fapmeta")]
 static FAP_MANIFEST: Manifest = Manifest {
