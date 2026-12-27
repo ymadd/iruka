@@ -1,0 +1,30 @@
+cargo-features = ["different-binary-name"]
+
+[package]
+name = "iruka"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0 AND GPL-3.0-only"
+autotests = false
+
+[[bin]]
+name = "iruka"
+filename = "iruka.fap"
+path = "src/main.rs"
+bench = false
+test = false
+
+# For tests only. Checks the cryptographic building blocks against known answers
+[[example]]
+name = "kat"
+path = "tests/kat.rs"
+
+[dependencies]
+flipperzero-sys = "0.17.0"
+opensk = { path = "vendor/opensk", default-features = false }
+
+[profile.release]
+opt-level = "z"
+panic = "abort"
+lto = true
+codegen-units = 1
